@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>貼って点検する｜検索診断の工房</title>
+<style>
+*{box-sizing:border-box}body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;margin:0;color:#1b1b1b;line-height:1.8;background:#fbfbfa}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1{font-size:23px;margin:8px 0}h2{font-size:18px;border-left:7px solid #13395e;padding-left:11px;margin:34px 0 10px}
+.lead{background:#fff;border:1px solid #dde3e9;border-radius:8px;padding:15px 17px;margin:14px 0}
+textarea{width:100%;height:200px;font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:10px;border:1px solid #c3ccd4;border-radius:6px}
+input[type=text]{width:100%;padding:9px;font-size:15px;border:1px solid #c3ccd4;border-radius:6px}
+button{background:#13395e;color:#fff;border:0;border-radius:6px;padding:11px 20px;font-size:16px;cursor:pointer;margin:10px 0}
+button.sub{background:#fff;color:#13395e;border:1.5px solid #13395e}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+th,td{border:1px solid #cfd6dd;padding:7px 9px;font-size:14px;vertical-align:top}th{background:#eef2f6;text-align:left}
+td.c{text-align:center;font-weight:700;white-space:nowrap}
+.aka{background:#fdecec;color:#9c1c1c}.ki{background:#fff6e0;color:#8a5a00}.mid{background:#eef7ee;color:#1f6b2a}
+.non{background:#f3f3f3;color:#777}.hum{background:#eef0fb;color:#36409c}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.kpi div{flex:1 1 110px;background:#fff;border:1px solid #13395e;border-radius:8px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:24px}.kpi span{font-size:12px;color:#555}
+.note{font-size:13px;color:#555}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+footer{margin-top:46px;border-top:1px solid #ddd;padding-top:14px;font-size:13px;color:#666}
+a{color:#13395e}
+</style>
+</head>
+<body><div class="wrap">
+<h1>ページのHTMLを貼ると、その場で点検します</h1>
+<div class="lead">記事の工房と同じ物差しで、1ページぶんを点検します。<b>貼った中身は外に送りません。</b>通信は一切していません。この画面の中だけで数えています（ページを閉じれば消えます）。<br>
+<span class="note">HTMLの取り方：見たいページをブラウザで開いて、右クリック →「ページのソースを表示」→ 全部選んでコピー。WordPressの編集画面ではなく、公開されているページのほうを見てください。</span></div>
+
+<label>点検したいページのHTML</label>
+<textarea id="src" placeholder="&lt;!DOCTYPE html&gt; から始まる中身をそのまま貼ってください"></textarea>
+<label>狙っている検索の言葉（空白区切り・入れなくても点検はできます）</label>
+<input type="text" id="kw" placeholder="就業規則 作成 さいたま">
+<div>
+<button onclick="run()">点検する</button>
+<button class="sub" onclick="demo()">見本のページで試す</button>
+</div>
+<div id="out"></div>
+
+<footer><a href="./">見本ページのトップへ戻る</a>　／　作成：佐藤大魔王</footer>
+</div>
+<script>
+// ── 記事の 2_tenken.js と同じ数え方を、ブラウザの中だけで動かしています。
+const BAR = { minBody:1200, maxTitle:32, minDesc:70, maxDesc:120, minInLink:2 };
+
+function toText(h){
+  return h.replace(/<head[\s\S]*?<\/head>/gi,' ').replace(/<script[\s\S]*?<\/script>/gi,' ')
+   .replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<nav[\s\S]*?<\/nav>/gi,' ')
+   .replace(/<footer[\s\S]*?<\/footer>/gi,' ').replace(/<[^>]+>/g,' ')
+   .replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+}
+const pick=(h,re)=>{const m=h.match(re);return m?m[1].trim():null;};
+
+function check(h, words){
+  const title = pick(h,/<title[^>]*>([\s\S]*?)<\/title>/i) || '';
+  const desc  = pick(h,/<meta[^>]+name\s*=\s*["']description["'][^>]*content\s*=\s*["']([^"']*)["']/i);
+  const canon = pick(h,/<link[^>]+rel\s*=\s*["']canonical["'][^>]*href\s*=\s*["']([^"']*)["']/i);
+  const h1=[...h.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map(m=>toText(m[1]));
+  const h2=[...h.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map(m=>toText(m[1]));
+  const h3=[...h.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/gi)].map(m=>toText(m[1]));
+  const imgs=[...h.matchAll(/<img\b[^>]*>/gi)].map(m=>m[0]);
+  const noAlt=imgs.filter(t=>!/\balt\s*=\s*["'][^"']+["']/i.test(t)).length;
+  const bodyHtml = h.replace(/<nav[\s\S]*?<\/nav>/gi,' ').replace(/<footer[\s\S]*?<\/footer>/gi,' ');
+  const outLinks=[...bodyHtml.matchAll(/<a\b[^>]*href\s*=\s*["']([^"']+)["']/gi)]
+    .map(m=>m[1]).filter(u=>!/^(mailto:|tel:|javascript:|#|https?:\/\/)/i.test(u));
+  const body = toText(h.replace(/<h1[\s\S]*?<\/h1>/gi,' '));
+  const chars = body.replace(/\s/g,'').length;
+  const scripts=(h.match(/<script\b/gi)||[]).length;
+  const contact=/href\s*=\s*["'][^"']*(otoiawase|contact|inquiry)[^"']*["']/i.test(h)||/href\s*=\s*["']tel:/i.test(h);
+  const updated=pick(h,/(20[0-9]{2}[-\/年][0-9]{1,2}[-\/月][0-9]{1,2})/);
+  const q=[...h2,...h3].filter(x=>/(か|ですか|？|\?)$/.test(x.trim())).length;
+  const hay=(title+' '+(h1[0]||''));
+  const hit=words.filter(w=>hay.includes(w)).length;
+  const yomenai = chars<50 && scripts>0 && (desc||h1.length);
+
+  const R=[];
+  const add=(name,value,judge,fix)=>R.push({name,value,judge,fix});
+  add('タイトルが入っているか', title?'あり':'なし', title?'緑':'赤','ページの中身を表すタイトルを入れます。');
+  add('タイトルの字数', title.length+'字', !title?'赤':title.length>BAR.maxTitle?'黄':title.length<10?'黄':'緑', BAR.maxTitle+'字を超えると検索結果で後ろが切れます。');
+  add('説明文があるか', desc?'あり':'なし', desc?'緑':'赤','検索結果でタイトルの下に出る文です。無いと本文の一部が勝手に使われます。');
+  add('説明文の字数', desc?desc.length+'字':'—', !desc?'—':(desc.length<BAR.minDesc||desc.length>BAR.maxDesc)?'黄':'緑', BAR.minDesc+'〜'+BAR.maxDesc+'字に収めます。');
+  add('見出し1（h1）の数', h1.length+'個', h1.length===1?'緑':'赤','1ページに1つにします。');
+  add('見出しの飛び', (h3.length&&!h2.length)?'飛んでいる':'問題なし',(h3.length&&!h2.length)?'黄':'緑','見出しは2→3の順に下げます。');
+  if(yomenai) add('本文の字数','読み取れず（'+chars+'字）','人','文章をJavaScriptで後から入れている作りです。このやり方では中身を読めません。ブラウザで開いて目で確かめてください。');
+  else add('本文の字数', chars+'字', chars>=BAR.minBody?'緑':chars>=BAR.minBody*0.6?'黄':'赤', BAR.minBody+'字を下回ると、同じ語を狙う他のページに情報の量で負けます。');
+  add('本文から出ていくリンク', outLinks.length+'本', outLinks.length>=1?'緑':'黄','関係のあるページへ本文から1本は送ります。');
+  add('説明の無い画像', noAlt+' / '+imgs.length+'枚', imgs.length===0?'—':noAlt===0?'緑':'黄','画像に短い説明（alt）を付けます。');
+  add('正式なURLの指定', canon?'あり':'なし', canon?'緑':'黄','1行入れます。');
+  add('更新日の記載', updated||'なし', updated?'緑':'黄','いつの話か分からない記事は選ばれにくくなります。');
+  add('問い合わせへの導線', contact?'あり':'なし', contact?'緑':'赤','読み終えた人の行き先を本文の最後に置きます。');
+  add('問いの形の見出し', q+'個', q>=1?'緑':'黄','AIの回答や「よくある質問」に拾われるのは、問いの形の見出しとその直後の短い答えです。');
+  add('狙い語との対応', words.length? (hit>=2?'寄っている（'+hit+'語一致）':'どの狙い語にも寄っていない') : '狙い語の入力なし',
+      !words.length?'—':hit>=2?'緑':'黄','記事ごとに狙う語を1つ決め、タイトルと見出し1に入れます。');
+  add('検索に出さない指定', /noindex/i.test(h)?'付いている':'なし', /noindex/i.test(h)?'赤':'緑','公開したいページに付いていたら外します。');
+  add('構造化データ', (h.match(/application\/ld\+json/gi)||[]).length+'件', (h.match(/application\/ld\+json/gi)||[]).length?'緑':'黄','事務所・記事・よくある質問の情報を決まった形で書き足します。');
+  return R;
+}
+
+function cls(j){return j==='赤'?'aka':j==='黄'?'ki':j==='緑'?'mid':j==='人'?'hum':'non';}
+
+function run(){
+  const h=document.getElementById('src').value;
+  const words=document.getElementById('kw').value.split(/[\s　]+/).filter(Boolean);
+  const out=document.getElementById('out');
+  if(h.trim().length<30){out.innerHTML='<p class="aka">HTMLを貼ってから「点検する」を押してください。</p>';return;}
+  const R=check(h,words);
+  const n={'赤':0,'黄':0,'緑':0,'人':0};
+  R.forEach(r=>{if(n[r.judge]!==undefined)n[r.judge]++;});
+  out.innerHTML='<h2>点検の結果（'+R.length+'項目）</h2>'
+   +'<div class="kpi"><div><b class="aka" style="color:#9c1c1c">'+n['赤']+'</b><span>すぐ直したい</span></div>'
+   +'<div><b style="color:#8a5a00">'+n['黄']+'</b><span>直せると良い</span></div>'
+   +'<div><b style="color:#1f6b2a">'+n['緑']+'</b><span>問題なし</span></div>'
+   +'<div><b style="color:#36409c">'+n['人']+'</b><span>人が決める</span></div></div>'
+   +'<table><tr><th style="width:8%">判定</th><th style="width:27%">見たところ</th><th style="width:17%">結果</th><th>どうするか</th></tr>'
+   +R.map(r=>'<tr><td class="c '+cls(r.judge)+'">'+r.judge+'</td><td>'+r.name+'</td><td>'+r.value+'</td><td>'+(r.judge==='緑'?'—':r.fix)+'</td></tr>').join('')
+   +'</table><p class="note">この点検で分かるのは、数えられる箇所の過不足だけです。「この記事が読む人の役に立っているか」は数えられないので、判定していません。</p>';
+  out.scrollIntoView({behavior:'smooth'});
+}
+
+function demo(){
+  fetch('mihon/blog/2026-02-shugyo-kisoku.html').then(r=>r.text()).then(t=>{
+    document.getElementById('src').value=t;
+    document.getElementById('kw').value='就業規則 作成 さいたま';
+    run();
+  }).catch(()=>{document.getElementById('out').innerHTML='<p class="aka">見本の読み込みに失敗しました。HTMLを直接貼ってお試しください。</p>';});
+}
+</script>
+</body></html>

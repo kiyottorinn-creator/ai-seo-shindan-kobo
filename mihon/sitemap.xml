@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>http://127.0.0.1:8787/</loc></url>
+<url><loc>http://127.0.0.1:8787/service-shugyo.html</loc></url>
+<url><loc>http://127.0.0.1:8787/service-joseikin.html</loc></url>
+<url><loc>http://127.0.0.1:8787/service-roumu.html</loc></url>
+<url><loc>http://127.0.0.1:8787/ryokin.html</loc></url>
+<url><loc>http://127.0.0.1:8787/otoiawase.html</loc></url>
+<url><loc>http://127.0.0.1:8787/access.html</loc></url>
+<url><loc>http://127.0.0.1:8787/profile.html</loc></url>
+<url><loc>http://127.0.0.1:8787/blog/</loc></url>
+<url><loc>http://127.0.0.1:8787/blog/2026-02-shugyo-kisoku.html</loc></url>
+<url><loc>http://127.0.0.1:8787/blog/2026-03-joseikin-oshirase.html</loc></url>
+<url><loc>http://127.0.0.1:8787/blog/2026-04-nenmatsu.html</loc></url>
+<url><loc>http://127.0.0.1:8787/blog/2026-05-shugyo-minaoshi.html</loc></url>
+<url><loc>http://127.0.0.1:8787/blog/2026-07-joseikin-kigen.html</loc></url>
+<url><loc>http://127.0.0.1:8787/blog/2026-09-roumu-soudan.html</loc></url>
+<url><loc>http://127.0.0.1:8787/blog/2026-10-shugyo-jirei.html</loc></url>
+<url><loc>http://127.0.0.1:8787/blog/2026-11-shiryo.html</loc></url>
+<url><loc>http://127.0.0.1:8787/blog/2026-12-js.html</loc></url>
+</urlset>

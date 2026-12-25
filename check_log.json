@@ -1,0 +1,143 @@
+{
+ "checked_at": "2026-12-25T09:26:37.682Z",
+ "total": 27,
+ "pass": 27,
+ "fail": 0,
+ "results": [
+  {
+   "name": "shindansho.pdf が出来ている",
+   "pass": true,
+   "detail": "906KB"
+  },
+  {
+   "name": "shindansho.pdf の用紙が全ページA4",
+   "pass": true,
+   "detail": "7ページ・210.23×297.35mm・ずれ 0件"
+  },
+  {
+   "name": "teiansho.pdf が出来ている",
+   "pass": true,
+   "detail": "735KB"
+  },
+  {
+   "name": "teiansho.pdf の用紙が全ページA4",
+   "pass": true,
+   "detail": "4ページ・210.23×297.35mm・ずれ 0件"
+  },
+  {
+   "name": "shindansho.html 文字のはみ出し",
+   "pass": true,
+   "detail": "枠 230個を含め 0件（紙の外へ 0px）"
+  },
+  {
+   "name": "teiansho.html 文字のはみ出し",
+   "pass": true,
+   "detail": "枠 118個を含め 0件（紙の外へ 0px）"
+  },
+  {
+   "name": "診断書のページ数と点検数が点検結果と一致",
+   "pass": true,
+   "detail": "18ページ / 222か所"
+  },
+  {
+   "name": "診断書の赤の件数（27）が載っている",
+   "pass": true,
+   "detail": "赤=27"
+  },
+  {
+   "name": "診断書の黄の件数（67）が載っている",
+   "pass": true,
+   "detail": "黄=67"
+  },
+  {
+   "name": "診断書の緑の件数（128）が載っている",
+   "pass": true,
+   "detail": "緑=128"
+  },
+  {
+   "name": "診断書に別の取引先の名前が混ざっていない",
+   "pass": true,
+   "detail": "相手名「さかえ社会保険労務士事務所」のみ"
+  },
+  {
+   "name": "見積の小計が各行の積の合計と一致",
+   "pass": true,
+   "detail": "290000 = 290000"
+  },
+  {
+   "name": "消費税が小計の10%と一致",
+   "pass": true,
+   "detail": "29000"
+  },
+  {
+   "name": "合計が小計＋税と一致",
+   "pass": true,
+   "detail": "319000"
+  },
+  {
+   "name": "見積書の合計金額が紙に出ている",
+   "pass": true,
+   "detail": "¥319,000"
+  },
+  {
+   "name": "3か月の計画が、直すところを全部拾っている",
+   "pass": true,
+   "detail": "点検 18種 / 計画が拾った 18種"
+  },
+  {
+   "name": "計画に入れた記事の本数が、点検で出た本数を超えていない",
+   "pass": true,
+   "detail": "計画 10本 / 必要 10本"
+  },
+  {
+   "name": "送る文面の件数が点検結果と一致",
+   "pass": true,
+   "detail": "222か所 / 赤27"
+  },
+  {
+   "name": "送る文面の金額が見積と一致",
+   "pass": true,
+   "detail": "¥319,000"
+  },
+  {
+   "name": "文面と指示書に埋め込み忘れの記号が残っていない",
+   "pass": true,
+   "detail": "「${」0件"
+  },
+  {
+   "name": "タイトルの下書きが32字以内",
+   "pass": true,
+   "detail": "6本・最長32字"
+  },
+  {
+   "name": "説明文の下書きが70〜120字",
+   "pass": true,
+   "detail": "18本・70〜98字"
+  },
+  {
+   "name": "点検したページ数が、集めたページ数と一致",
+   "pass": true,
+   "detail": "18 = 18"
+  },
+  {
+   "name": "取得できなかったページが無い",
+   "pass": true,
+   "detail": "0件"
+  },
+  {
+   "name": "サイトマップの本数より多く取っていない",
+   "pass": true,
+   "detail": "サイトマップ18本 / 取得18本"
+  },
+  {
+   "name": "機械で決めなかった項目を、人の宿題として残している",
+   "pass": true,
+   "detail": "12件"
+  },
+  {
+   "name": "作業指示書に、書き足す字数が入っている",
+   "pass": true,
+   "detail": "18ページ・合計8856字"
+  }
+ ]
+}
