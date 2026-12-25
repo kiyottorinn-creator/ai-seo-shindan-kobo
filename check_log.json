@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T09:26:37.682Z",
+ "checked_at": "2026-12-25T09:45:33.188Z",
  "total": 27,
  "pass": 27,
  "fail": 0,
@@ -7,7 +7,7 @@
   {
    "name": "shindansho.pdf が出来ている",
    "pass": true,
-   "detail": "906KB"
+   "detail": "931KB"
   },
   {
    "name": "shindansho.pdf の用紙が全ページA4",
@@ -132,7 +132,7 @@
   {
    "name": "機械で決めなかった項目を、人の宿題として残している",
    "pass": true,
-   "detail": "12件"
+   "detail": "13件"
   },
   {
    "name": "作業指示書に、書き足す字数が入っている",
